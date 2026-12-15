@@ -14,6 +14,9 @@ describe("translateString", () => {
     expect(translateString("5 min read", "ar")).toBe("5 دقائق للقراءة");
     expect(translateString("3 items under this folder.", "ar")).toBe("يوجد 3 عناصر تحت هذا المجلد.");
   });
+  it("translates the site title", () => {
+    expect(translateString("Mohamed's Digital Garden", "ar")).toBe("حديقة محمد الرقمية");
+  });
   it("leaves unknown text alone", () => {
     expect(translateString("Mohamed Walid", "ar")).toBe("Mohamed Walid");
   });

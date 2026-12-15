@@ -181,3 +181,14 @@ test("404 page translated", async () => {
   assert.match(text, /العودة للصفحة الرئيسية/);
   await context.close();
 });
+
+test("site title follows interface language", async () => {
+  const title = async (lang) => {
+    const { context, page } = await open(MIXED, { storage: { "ui-lang": lang } });
+    const t = await page.evaluate(() => document.querySelector(".page-title").textContent.trim());
+    await context.close();
+    return t;
+  };
+  assert.equal(await title("en"), "Mohamed's Digital Garden");
+  assert.equal(await title("ar"), "حديقة محمد الرقمية");
+});

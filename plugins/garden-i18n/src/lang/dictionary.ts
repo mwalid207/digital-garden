@@ -4,6 +4,8 @@
  * hand-written (marked "added").
  */
 export const AR: Record<string, string> = {
+  // site title (configuration.pageTitle)
+  "Mohamed's Digital Garden": "حديقة محمد الرقمية",
   // core
   Untitled: "غير معنون",
   "No description provided": "لم يتم تقديم أي وصف",

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 extends: default
 configuration:
-  pageTitle: Mohamed Walid
+  pageTitle: "Mohamed's Digital Garden"
   locale: en-US
   baseUrl: notes.mohamedwalid.me
   analytics: null
