@@ -5,7 +5,7 @@ import { formatDate, translateString } from "../../lang/translate";
 const INTERFACE_ROOTS =
   ".page-header, .sidebar, .page-footer, footer, .search, .breadcrumb-container, .content-meta, .backlinks, .toc, .graph";
 const CONTENT =
-  "article, .popover, .result-card, .explorer-content, .backlinks ul, .toc ul, .page-listing, .article-title, .breadcrumb-element:not(:first-child)";
+  "article, .popover, .result-card:not(.no-match), .explorer-content, .backlinks ul, .toc ul, .page-listing, .article-title, .breadcrumb-element:not(:first-child)";
 const ATTRS = ["placeholder", "aria-label", "title"] as const;
 
 type Seen = { orig: string; out: string };

@@ -38,6 +38,7 @@ plugins:
     options:
       links:
         GitHub: https://github.com/mwalid207
+        Discord Community: null
   - source: ./plugins/garden-i18n
     enabled: true
     options: {}
