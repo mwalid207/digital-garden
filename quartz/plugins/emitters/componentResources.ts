@@ -85,8 +85,11 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
 }
 
 async function joinScripts(scripts: string[]): Promise<string> {
-  // wrap with iife to prevent scope collision
-  const script = scripts.map((script) => `(function () {${script}})();`).join("\n")
+  // wrap with iife to prevent scope collision; a throwing script (e.g. one that
+  // touches blocked localStorage) must not stop the ones after it (garden change)
+  const script = scripts
+    .map((script) => `(function () {try {${script}\n} catch (e) { console.error(e) }})();`)
+    .join("\n")
 
   // minify with esbuild
   const res = await transpile(script, {

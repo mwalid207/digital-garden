@@ -135,3 +135,49 @@ test("note content untouched", async () => {
   };
   assert.equal(await read({ "ui-lang": "ar" }), await read({ "ui-lang": "en" }));
 });
+
+test("blocked storage still works", async () => {
+  const context = await browser.newContext({ locale: "ar-EG" });
+  await context.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      get() {
+        throw new DOMException("The operation is insecure.", "SecurityError");
+      },
+    });
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(server.url + MIXED);
+  await page.waitForLoadState("networkidle");
+  assert.deepEqual(await htmlAttrs(page), { lang: "ar", dir: "rtl" });
+  await page.click(".lang-toggle");
+  assert.equal((await htmlAttrs(page)).dir, "ltr");
+  assert.equal(await page.evaluate(() => typeof window.spaNavigate), "function");
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test("folder page listing translated, titles untouched", async () => {
+  const { context, page } = await open("/notes/", { storage: { "ui-lang": "ar" } });
+  const info = await page.evaluate(() => ({
+    count: document.querySelector(".page-listing > p").textContent,
+    date: document.querySelector(".page-listing time").textContent,
+    titles: [...document.querySelectorAll(".page-listing .desc a")].map((a) => a.textContent),
+    tags: [...document.querySelectorAll(".page-listing .tag-link")].map((a) => a.textContent),
+  }));
+  assert.equal(info.count, "يوجد 3 عناصر تحت هذا المجلد.");
+  assert.doesNotMatch(info.date, /Dec/);
+  assert.ok(info.titles.includes("English note"));
+  assert.ok(info.tags.every((t) => t === "sample"));
+  await context.close();
+});
+
+test("404 page translated", async () => {
+  const { context, page } = await open("/no-such-note", { storage: { "ui-lang": "ar" } });
+  const text = await page.evaluate(() => document.querySelector("article").innerText);
+  assert.match(text, /إما أن هذه الصفحة خاصة أو غير موجودة/);
+  assert.match(text, /العودة للصفحة الرئيسية/);
+  await context.close();
+});

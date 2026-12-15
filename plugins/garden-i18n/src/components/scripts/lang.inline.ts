@@ -3,9 +3,10 @@ import { formatDate, translateString } from "../../lang/translate";
 
 // Regions holding interface text, and the parts inside them that are note content.
 const INTERFACE_ROOTS =
-  ".page-header, .sidebar, .page-footer, footer, .search, .breadcrumb-container, .content-meta, .backlinks, .toc, .graph";
+  ".page-header, .sidebar, .page-footer, footer, .search, .breadcrumb-container, .content-meta, .backlinks, .toc, .graph, .page-listing, body[data-slug='404'] article";
+// The 404 page's article is Quartz's own text, not a note.
 const CONTENT =
-  "article, .popover, .result-card:not(.no-match), .explorer-content, .backlinks ul, .toc ul, .page-listing, .article-title, .breadcrumb-element:not(:first-child)";
+  "body:not([data-slug='404']) article, .popover, .result-card:not(.no-match), .explorer-content, .backlinks ul, .toc ul, .page-listing .desc, .tag-link, .article-title, .breadcrumb-element:not(:first-child)";
 const ATTRS = ["placeholder", "aria-label", "title"] as const;
 
 type Seen = { orig: string; out: string };

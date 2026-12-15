@@ -28,6 +28,15 @@ describe("formatDate", () => {
     expect(s).toMatch(/2026/);
     expect(s).not.toMatch(/Dec/);
   });
+  it("uses the UTC date, like the build", () => {
+    const tz = process.env.TZ;
+    process.env.TZ = "America/Los_Angeles";
+    try {
+      expect(formatDate("2026-03-10T00:00:00.000Z", "en")).toBe("Mar 10, 2026");
+    } finally {
+      process.env.TZ = tz;
+    }
+  });
   it("formats english", () => {
     expect(formatDate("2026-12-15T12:00:00.000Z", "en")).toBe("Dec 15, 2026");
   });

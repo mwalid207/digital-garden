@@ -21,7 +21,8 @@ export function translateString(s: string, lang: UiLang): string {
   return s.slice(0, start) + ar + s.slice(start + core.length);
 }
 
-const DATE_OPTS: Intl.DateTimeFormatOptions = { year: "numeric", month: "short", day: "2-digit" };
+// UTC, matching the date Quartz prints at build time (Cloudflare builds in UTC).
+const DATE_OPTS: Intl.DateTimeFormatOptions = { year: "numeric", month: "short", day: "2-digit", timeZone: "UTC" };
 
 export function formatDate(iso: string, lang: UiLang): string {
   return new Date(iso).toLocaleDateString(lang === "ar" ? "ar-u-nu-latn" : "en-US", DATE_OPTS);
