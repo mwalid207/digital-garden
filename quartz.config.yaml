@@ -39,6 +39,11 @@ plugins:
       links:
         GitHub: https://github.com/mwalid207
         Discord Community: null
+  - source: "@quartz-community/graph"
+    options:
+      # Show every note in the side graph, not only the current page's links.
+      localGraph:
+        depth: -1
   - source: ./plugins/garden-i18n
     enabled: true
     options: {}

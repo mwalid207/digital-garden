@@ -44,3 +44,12 @@ describe("formatDate", () => {
     expect(formatDate("2026-12-15T12:00:00.000Z", "en")).toBe("Dec 15, 2026");
   });
 });
+
+describe("graph strings", () => {
+  it("translates the graph error and global graph label", () => {
+    expect(translateString("Global Graph", "ar")).toBe("التمثيل الكامل")
+    expect(translateString("Graph could not load. Check your network connection.", "ar")).toBe(
+      "تعذّر تحميل التمثيل. تحقّق من اتصالك بالشبكة.",
+    )
+  })
+})

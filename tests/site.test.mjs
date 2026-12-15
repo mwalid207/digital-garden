@@ -250,3 +250,36 @@ test("page declares light and dark color schemes", async () => {
   assert.equal(await page.getAttribute('meta[name="color-scheme"]', "content"), "light dark");
   await context.close();
 });
+
+test("arabic date and reading time are separated by an arabic comma on the correct side", async () => {
+  const { context, page } = await open(MIXED, { locale: "ar-EG" });
+  const meta = await page.evaluate(() => {
+    const first = document.querySelector(".content-meta > *:first-child");
+    const cs = getComputedStyle(first, "::after");
+    return { comma: cs.content, end: getComputedStyle(first).marginInlineEnd, left: getComputedStyle(first).marginLeft };
+  });
+  assert.equal(meta.comma, '"،"');
+  assert.equal(meta.end, "8px");
+  assert.equal(meta.left, "8px");
+  await context.close();
+});
+
+test("english date separator stays a latin comma", async () => {
+  const { context, page } = await open(MIXED);
+  const comma = await page.evaluate(() => getComputedStyle(document.querySelector(".content-meta > *:first-child"), "::after").content);
+  assert.equal(comma, '","');
+  await context.close();
+});
+
+test("local graph shows the whole garden", async () => {
+  const { context, page } = await open("/");
+  const cfg = await page.evaluate(() => JSON.parse(document.querySelector(".graph-container").dataset.cfg));
+  assert.equal(cfg.depth, -1);
+  await context.close();
+});
+
+test("graph labels are translated in arabic", async () => {
+  const { context, page } = await open("/", { locale: "ar-EG" });
+  assert.equal(await page.getAttribute(".global-graph-icon", "aria-label"), "التمثيل الكامل");
+  await context.close();
+});

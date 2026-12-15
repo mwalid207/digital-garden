@@ -89,3 +89,12 @@ article {
     }
   }
 }
+
+// Date · reading-time separator: gap on the logical end side, Arabic comma in Arabic.
+.content-meta[show-comma="true"] > *:not(:last-child) {
+  margin-right: 0;
+  margin-inline-end: 8px;
+}
+html[lang="ar"] .content-meta[show-comma="true"] > *:not(:last-child)::after {
+  content: "،";
+}

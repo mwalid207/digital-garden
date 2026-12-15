@@ -31,6 +31,8 @@ export const AR: Record<string, string> = {
   Backlinks: "الروابط الواردة",
   "No backlinks found": "لا توجد روابط واردة",
   "Graph View": "التمثيل التفاعلي",
+  "Global Graph": "التمثيل الكامل",
+  "Graph could not load. Check your network connection.": "تعذّر تحميل التمثيل. تحقّق من اتصالك بالشبكة.",
   "Dark mode": "الوضع الليلي",
   "Light mode": "الوضع النهاري",
   "Reader mode": "وضع القارئ",
