@@ -7,9 +7,9 @@ configuration:
   analytics: null
   theme:
     typography:
-      header: { name: IBM Plex Sans Arabic, weights: [600, 700] }
-      body: { name: IBM Plex Sans Arabic, weights: [400, 500, 700] }
-      code: { name: IBM Plex Mono, weights: [400] }
+      header: { name: IBM Plex Sans Arabic, weights: [ 600, 700 ] }
+      body: { name: IBM Plex Sans Arabic, weights: [ 400, 500, 700 ] }
+      code: { name: IBM Plex Mono, weights: [ 400 ] }
     colors:
       lightMode:
         light: "#f7f5f0"
@@ -38,3 +38,7 @@ plugins:
     options:
       links:
         GitHub: https://github.com/mwalid207
+  - source: ./plugins/garden-i18n
+    enabled: true
+    options: {}
+    order: 60

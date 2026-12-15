@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "plugins": {
+    "garden-i18n": {
+      "source": "./plugins/garden-i18n",
+      "resolved": "/home/user/digital-garden/plugins/garden-i18n",
+      "commit": "local",
+      "installedAt": "2026-12-15T12:45:58.193Z"
+    }
+  }
+}
