@@ -30,21 +30,13 @@ npm --prefix plugins/garden-i18n test   # direction + language logic
 npm run test:site                        # builds the site and checks it in a browser
 ```
 
-## Deploy on Cloudflare Pages (one-time setup)
+## Deploy (Cloudflare Workers)
 
-1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick `mwalid207/digital-garden`.
-2. Use these settings:
+The Worker `mwalid-digital-garden` is connected to this repo and rebuilds on every push to `main`:
 
-   | Setting | Value |
-   |---|---|
-   | Production branch | `main` |
-   | Framework preset | None |
-   | Build command | `bash scripts/cf-build.sh` |
-   | Build output directory | `public` |
-   | Environment variable | `NODE_VERSION` = `22.22.0` |
-
-3. After the first deploy, open the project's **Custom domains** tab and add `notes.mohamedwalid.me`. The domain is on the same Cloudflare account, so Cloudflare creates the DNS record itself.
-4. From then on, every push to `main` publishes the site.
+- Build command: `bash scripts/cf-build.sh`
+- Deploy command: `npx wrangler deploy`, which serves `public/` as static files (see `wrangler.jsonc`)
+- Domain: `notes.mohamedwalid.me`, attached by `wrangler.jsonc` (Cloudflare creates the DNS record)
 
 ## Fonts
 

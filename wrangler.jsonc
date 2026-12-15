@@ -1,0 +1,13 @@
+// Cloudflare Workers config: serve the Quartz build in public/ as static assets.
+// Cloudflare runs `bash scripts/cf-build.sh`, then `npx wrangler deploy`.
+{
+  "name": "mwalid-digital-garden",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    // /notes/x → notes/x.html, /notes/ → notes/index.html
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "notes.mohamedwalid.me", "custom_domain": true }]
+}
