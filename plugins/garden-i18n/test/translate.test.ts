@@ -1,0 +1,34 @@
+import { describe, expect, it } from "vitest";
+import { formatDate, translateString } from "../src/lang/translate";
+
+describe("translateString", () => {
+  it("translates a known label", () => {
+    const ar = translateString("Search", "ar");
+    expect(ar).not.toBe("Search");
+    expect(ar.length).toBeGreaterThan(0);
+  });
+  it("keeps surrounding whitespace", () => {
+    expect(translateString("  Table of Contents\n", "ar")).toBe("  فهرس المحتويات\n");
+  });
+  it("fills templates", () => {
+    expect(translateString("5 min read", "ar")).toBe("5 دقائق للقراءة");
+    expect(translateString("3 items under this folder.", "ar")).toBe("يوجد 3 عناصر تحت هذا المجلد.");
+  });
+  it("leaves unknown text alone", () => {
+    expect(translateString("Mohamed Walid", "ar")).toBe("Mohamed Walid");
+  });
+  it("english is identity", () => {
+    expect(translateString("Search", "en")).toBe("Search");
+  });
+});
+
+describe("formatDate", () => {
+  it("formats arabic with latin digits", () => {
+    const s = formatDate("2026-12-15T00:00:00.000Z", "ar");
+    expect(s).toMatch(/2026/);
+    expect(s).not.toMatch(/Dec/);
+  });
+  it("formats english", () => {
+    expect(formatDate("2026-12-15T12:00:00.000Z", "en")).toBe("Dec 15, 2026");
+  });
+});

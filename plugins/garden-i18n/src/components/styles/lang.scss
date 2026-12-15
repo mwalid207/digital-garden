@@ -1,0 +1,36 @@
+.lang-toggle {
+  cursor: pointer;
+  padding: 0;
+  margin: 0 0.25rem;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  background: none;
+  border: 1px solid var(--lightgray);
+  border-radius: 999px;
+  color: var(--darkgray);
+  font-family: var(--bodyFont);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    color: var(--dark);
+    border-color: var(--gray);
+  }
+
+  .lang-to-en {
+    display: none;
+  }
+}
+
+html[lang="ar"] .lang-toggle {
+  .lang-to-ar {
+    display: none;
+  }
+  .lang-to-en {
+    display: inline;
+  }
+}

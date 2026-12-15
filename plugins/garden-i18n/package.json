@@ -20,7 +20,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    }
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -78,13 +82,23 @@
   "quartz": {
     "name": "garden-i18n",
     "displayName": "Garden i18n",
-    "category": "transformer",
+    "category": [
+      "transformer",
+      "component"
+    ],
     "version": "0.1.0",
     "quartzVersion": ">=5.0.0",
     "dependencies": [],
     "defaultOrder": 60,
     "defaultEnabled": true,
-    "defaultOptions": {}
+    "defaultOptions": {},
+    "components": {
+      "LanguageToggle": {
+        "displayName": "Language Toggle",
+        "defaultPosition": "left",
+        "defaultPriority": 31
+      }
+    }
   },
   "engines": {
     "node": ">=22",

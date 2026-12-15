@@ -42,3 +42,7 @@ plugins:
     enabled: true
     options: {}
     order: 60
+    layout:
+      position: left
+      priority: 31
+      group: toolbar
