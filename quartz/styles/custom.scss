@@ -1,3 +1,55 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// Paper texture: fractal noise as an inline SVG, no image asset.
+$paper-noise: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
+$paper-noise-dark: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
+
+body {
+  background-color: var(--light);
+  background-image: url($paper-noise);
+  background-repeat: repeat;
+}
+
+:root[saved-theme="dark"] body {
+  background-image: url($paper-noise-dark);
+}
+
+// Links: black/white, told apart by underline rather than color.
+article a,
+article a.internal {
+  color: var(--secondary);
+  background-color: transparent;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--tertiary);
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.article-title {
+  font-weight: 700;
+}
+
+article {
+  line-height: 1.8;
+}
+
+// Interface elements that show note titles: lay each out by its own script.
+.article-title,
+.explorer li a,
+.explorer .folder-title,
+.backlinks li a,
+.search .result-card,
+.breadcrumb-element,
+.page-listing li a {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
