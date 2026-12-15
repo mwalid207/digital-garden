@@ -1,11 +1,7 @@
 ---
-title: حديقتي الرقمية — My Digital Garden
+title: مدخل حديقة محمد الرقمية
 ---
 
-أهلًا بك في حديقتي الرقمية. هنا أدوّن ملاحظاتي وأفكاري وهي تنمو مع الوقت.
+مساحة أبني وأٌبنى فيها، أدون أفكاري وملاحظاتي علّها تنفع من يجدها من هنا أو من هناك :)
 
-Welcome to my digital garden: notes and ideas that grow over time.
-
-- [[mixed-sample]]
-- [[arabic-sample]]
-- [[english-sample]]
+*جاري العمل على إضافة الملاحظات والأفكار والأمور :)*
