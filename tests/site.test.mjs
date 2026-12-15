@@ -192,3 +192,61 @@ test("site title follows interface language", async () => {
   assert.equal(await title("en"), "Mohamed's Digital Garden");
   assert.equal(await title("ar"), "حديقة محمد الرقمية");
 });
+
+async function openPhone(path, opts = {}) {
+  const { devices } = createRequire(import.meta.url)("playwright");
+  const context = await browser.newContext({ ...devices["Pixel 5"], colorScheme: opts.colorScheme ?? "dark" });
+  if (opts.storage) await context.addInitScript((s) => Object.entries(s).forEach(([k, v]) => localStorage.setItem(k, v)), opts.storage);
+  const page = await context.newPage();
+  await page.goto(server.url + path);
+  await page.waitForLoadState("networkidle");
+  return { context, page };
+}
+
+for (const lang of ["en", "ar"]) {
+  test(`phone: site title breaks only between words (${lang})`, async () => {
+    const { context, page } = await openPhone("/", { storage: { "ui-lang": lang } });
+    const split = await page.evaluate(() => {
+      const el = document.querySelector(".page-title a") ?? document.querySelector(".page-title");
+      const text = el.firstChild;
+      const words = [];
+      const re = /\S+/g;
+      let m;
+      while ((m = re.exec(text.data))) {
+        const r = document.createRange();
+        r.setStart(text, m.index);
+        r.setEnd(text, m.index + m[0].length);
+        const lines = new Set([...r.getClientRects()].map((c) => Math.round(c.top)));
+        if (lines.size > 1) words.push(m[0]);
+      }
+      return words;
+    });
+    assert.deepEqual(split, []);
+    await context.close();
+  });
+}
+
+test("phone: header fits in two lines and page doesn't scroll sideways", async () => {
+  const { context, page } = await openPhone("/");
+  const m = await page.evaluate(() => {
+    const t = document.querySelector(".page-title");
+    const lh = parseFloat(getComputedStyle(t).lineHeight) || parseFloat(getComputedStyle(t).fontSize) * 1.2;
+    return { lines: t.getBoundingClientRect().height / lh, overflow: document.documentElement.scrollWidth - innerWidth };
+  });
+  assert.ok(m.lines <= 2.2, `title spans ${m.lines} lines`);
+  assert.ok(m.overflow <= 0, `horizontal overflow ${m.overflow}px`);
+  await context.close();
+});
+
+test("phone: header shares the paper texture", async () => {
+  const { context, page } = await openPhone("/");
+  const bg = await page.evaluate(() => getComputedStyle(document.querySelector(".sidebar.left")).backgroundImage);
+  assert.match(bg, /feTurbulence|svg/);
+  await context.close();
+});
+
+test("page declares light and dark color schemes", async () => {
+  const { context, page } = await open("/");
+  assert.equal(await page.getAttribute('meta[name="color-scheme"]', "content"), "light dark");
+  await context.close();
+});

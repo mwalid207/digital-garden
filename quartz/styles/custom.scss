@@ -53,3 +53,39 @@ article {
   unicode-bidi: plaintext;
   text-align: start;
 }
+
+// Site title: wrap between words only, never inside one.
+.page-title,
+.page-title a {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+// Phones
+@media all and ($mobile) {
+  // the header bar keeps the paper look instead of a flat band
+  .sidebar.left {
+    background-image: url($paper-noise);
+  }
+  :root[saved-theme="dark"] .sidebar.left {
+    background-image: url($paper-noise-dark);
+  }
+
+  .page-title {
+    font-size: 1.3rem;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  // search collapses to its icon so title and buttons fit on one row
+  .search {
+    flex-grow: 0 !important;
+  }
+  .search-button {
+    width: auto;
+    padding: 0;
+    & > p {
+      display: none;
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import type { PluggableList, Plugin } from "unified";
 import type { Element, Root } from "hast";
 import { visit } from "unist-util-visit";
+import { h } from "preact";
 import type { QuartzTransformerPlugin } from "@quartz-community/types";
 
 export const DEFAULT_AUTO_TAGS = [
@@ -55,6 +56,11 @@ export const GardenDir: QuartzTransformerPlugin<Partial<GardenDirOptions>> = (us
     name: "GardenDir",
     htmlPlugins(): PluggableList {
       return [rehypeDirAuto(autoTags)];
+    },
+    // Tell browsers the site has its own light and dark themes, so phone
+    // browsers with a forced dark mode don't recolor it.
+    externalResources() {
+      return { additionalHead: [h("meta", { name: "color-scheme", content: "light dark" })] };
     },
   };
 };
