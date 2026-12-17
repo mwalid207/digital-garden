@@ -14,3 +14,4 @@ quartz/cli/tui/dist/
 .turbo/
 
 /.superpowers/
+plugins/garden-i18n/dist/
